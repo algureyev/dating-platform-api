@@ -52,12 +52,13 @@ docker-compose exec web python manage.py createsuperuser --email admin@admin.com
 
 ### Аутентификация
 
-1, **Получение JWT‑токена:**
+1. **Получение JWT‑токена:**
 
-bash
+```bash
 curl -X POST http://localhost:8002/api/users/token/ \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@admin.com", "password": "admin123"}'
+```
 
 2. **Использование токена:**
 
@@ -70,29 +71,47 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 - Пользователи
 
+
 GET /api/users/users/ — список пользователей.
+
 GET /api/users/users/random_profile/ — случайный профиль.
+
 POST /api/users/token/ — получение JWT‑токена.
+
 POST /api/users/token/refresh/ — обновление токена.
 
+
 - Взаимодействия
+
 POST /api/interactions/interactions/like/ — лайкнуть пользователя.
+
 POST /api/interactions/interactions/dislike/ — дизлайкнуть пользователя.
+
 GET /api/interactions/interactions/my_likes/ — мои лайки.
+
 GET /api/interactions/interactions/liked_me/ — кто лайкнул меня.
+
 GET /api/interactions/interactions/matches/ — мои мэтчи (совпадения).
+
 POST /api/interactions/interactions/view_profile/ — записать просмотр.
+
 GET /api/interactions/interactions/view_history/ — история просмотров.
+
 POST /api/interactions/interactions/invite_date/ — приглашение на свидание.
+
 
 ### Фильтры поиска
 
 Доступны фильтры для поиска пользователей:
 
 gender (M/F);
+
 age_min / age_max;
+
 city;
+
 status (looking/busy/complicated).
+
 
 Пример запроса с фильтрами:
 ```bash
@@ -105,10 +124,15 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 ### Основные модели:
 
 User — профиль пользователя;
+
 UserPhoto — фотографии пользователей;
+
 UserInteraction — лайки, дизлайки, просмотры;
+
 Match — взаимные лайки (мэтчи);
+
 DateInvitation — приглашения на свидания.
+
 
 ## Тестирование
 ### Запуск тестов:
@@ -173,7 +197,11 @@ docker-compose down -v
 
 ## Требования и зависимости
 Python 3.9;
+
 Django 4.2.7;
+
 Django REST Framework 3.14.0;
+
 PostgreSQL 13;
+
 JWT‑аутентификация.
