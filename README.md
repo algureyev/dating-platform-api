@@ -37,9 +37,9 @@ docker-compose ps
 
 5. **Приложение доступно по адресам:**
 
-Основное приложение: http://localhost:8002
-Админка Django: http://localhost:8002/admin
-Документация API: http://localhost:8002/swagger/
+- Основное приложение: http://localhost:8002
+- Админка Django: http://localhost:8002/admin
+- Документация API: http://localhost:8002/swagger/
 
 ### Создайте суперпользователя
 
@@ -50,7 +50,7 @@ docker-compose exec web python manage.py createsuperuser --email admin@admin.com
 
 ## Документация API
 
-###Аутентификация
+### Аутентификация
 
 1, **Получение JWT‑токена:**
 
@@ -68,14 +68,14 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 ### Основные эндпоинты
 
-Пользователи
+- Пользователи
 
 GET /api/users/users/ — список пользователей.
 GET /api/users/users/random_profile/ — случайный профиль.
 POST /api/users/token/ — получение JWT‑токена.
 POST /api/users/token/refresh/ — обновление токена.
 
-Взаимодействия
+- Взаимодействия
 POST /api/interactions/interactions/like/ — лайкнуть пользователя.
 POST /api/interactions/interactions/dislike/ — дизлайкнуть пользователя.
 GET /api/interactions/interactions/my_likes/ — мои лайки.
